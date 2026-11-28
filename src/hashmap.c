@@ -30,6 +30,13 @@ typedef struct _map_key {
     void* value;
 } _MK;
 
+size_t _index(HashMap* map, void* key) {
+    return map->gethash(key, map->ctx) & (vecsize(map->buckets)-1);
+}
+
+bool _equals(HashMap* map, void* d1, void* d2) {
+    return map->comp(d1, d2, map->ctx) == 0;
+}
 
 void _free_pair(void* data, void* ctx) {
     (void)ctx;
@@ -43,16 +50,8 @@ void _search(void* data, void* ctx) {
     HashMap* map = map_key->map;
     void* key = map_key->key;
 
-    if (map->comp(pair, key, map->ctx) == 0)
+    if (_equals(map, pair, key))
         memcpy((char*)map_key->value, (char*)pair+map->key_size, map->val_size);
-}
-
-size_t _index(HashMap* map, void* key) {
-    return map->gethash(key, map->ctx) & (vecsize(map->buckets)-1);
-}
-
-bool _equals(HashMap* map, void* d1, void* d2) {
-    return map->comp(d1, d2, map->ctx) == 0;
 }
 
 
@@ -111,7 +110,7 @@ int mapput(HashMap* map, void* key, void* data) {
         void* node;
         listget(bucket, i, &node);
 
-        if (map->comp(node, key, map->ctx) == 0) {
+        if (_equals(map, node, key)) {
             memcpy((char*)node+map->key_size, (char*)data, map->val_size);
             return 0;
         }
@@ -129,14 +128,44 @@ int mapput(HashMap* map, void* key, void* data) {
 }
 
 int mapget(HashMap* map, void* key, void* out) {
-    if (!map || !key || !out) return -1;
+    if (!map || !key) return -1;
 
     size_t index = _index(map, key);
-    List** bucket = vecat(map->buckets, index);
+    List* bucket;
+    if (vecget(map->buckets, index, &bucket) == -1) return -1;
 
-    _MK mk = {map, key, out};
+    for (size_t i = 0; i < listsize(bucket); i++) {
+        void* node;
+        listget(bucket, i, &node);
 
-    listfor(*bucket, _search, &mk);
+        if (_equals(map, node, key)) {
+            memcpy((char*)out, (char*)node+map->key_size, map->val_size);
+            return 0;
+        }
+    }
 
-    return 0;
+    return -1;
+}
+
+int mapdel(HashMap* map, void* key) {
+    if (!map || !key) return -1;
+
+    size_t index = _index(map, key);
+    List* bucket;
+    if (vecget(map->buckets, index, &bucket) == -1) return -1;
+
+    for (size_t i = 0; i < listsize(bucket); i++) {
+        void* node;
+        listget(bucket, i, &node);
+
+        if (_equals(map, node, key)) {
+            int status = listerase(bucket, i);
+            free(node);
+            if (status == 0)
+                map->size--;
+            return status;
+        }
+    }
+
+    return -1;
 }

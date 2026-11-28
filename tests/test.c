@@ -129,6 +129,7 @@ int main(int argc, char* argv[]) {
 
     if (!CU_add_test(mapS, "Put", test_hashmap_put)) cleanup();
     if (!CU_add_test(mapS, "Get", test_hashmap_get)) cleanup();
+    if (!CU_add_test(mapS, "Delete", test_hashmap_delete)) cleanup();
 
     CU_basic_set_mode(CU_BRM_VERBOSE);
 

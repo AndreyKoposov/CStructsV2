@@ -57,3 +57,29 @@ void test_hashmap_get(void) {
     // Clean up
     mapdes(map);
 }
+
+void test_hashmap_delete(void) {
+    // Arrange
+    HashMap* map = hashmap(sizeof(int), sizeof(int), comparator_int, hash_int, NULL);
+    int ak = 0;
+    int av = 17;
+    int bk = 1;
+    int bv = 15;
+    int ck = 2;
+    int cv = 17;
+
+    mapput(map, &ak, &av);
+    mapput(map, &bk, &bv);
+    mapput(map, &ck, &cv);
+
+    // Act
+    int status = mapdel(map, &ck);
+
+    // Assert
+    CU_ASSERT_EQUAL(status, 0);
+    CU_ASSERT_EQUAL(mapsize(map), 2);
+    CU_ASSERT_EQUAL(mapget(map, &ck, &cv), -1);
+
+    // Clean up
+    mapdes(map);
+}
