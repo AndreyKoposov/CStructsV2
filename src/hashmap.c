@@ -24,10 +24,27 @@ typedef struct hashmap {
     void* ctx;
 } HashMap;
 
+typedef struct _map_key {
+    HashMap* map;
+    void* key;
+    void* value;
+} _MK;
+
 
 void _free_pair(void* data, void* ctx) {
     (void)ctx;
-    free(data);
+    free(*(void**)data);
+}
+
+void _search(void* data, void* ctx) {
+    void* pair = *(void**)data;
+    _MK* map_key = ctx;
+
+    HashMap* map = map_key->map;
+    void* key = map_key->key;
+
+    if (map->comp(pair, key, map->ctx) == 0)
+        memcpy((char*)map_key->value, (char*)pair+map->key_size, map->val_size);
 }
 
 size_t _index(HashMap* map, void* key) {
@@ -48,7 +65,10 @@ HashMap* hashmap(size_t key_size, size_t val_size, comparator comp, hash gethash
     if (!map) return NULL;
 
     Vector* buckets = vector(sizeof(List*), NULL, NULL);
-    if (!buckets) return NULL;
+    if (!buckets) {
+        free(map);
+        return NULL;
+    }
 
     for (size_t i = 0; i < BUCKETS_INIT; i++) {
         List* bucket = list(sizeof(void*), NULL, NULL);
@@ -56,6 +76,7 @@ HashMap* hashmap(size_t key_size, size_t val_size, comparator comp, hash gethash
     }
 
     map->buckets = buckets;
+    map->size = 0;
     map->key_size = key_size;
     map->val_size = val_size;
     map->comp = comp;
@@ -69,11 +90,9 @@ void mapdes(HashMap* map) {
     if (!map) return;
 
     for (size_t i = 0; i < vecsize(map->buckets); i++) {
-        List* bucket;
-        vecpop(map->buckets, &bucket);
-
-        listfor(bucket, _free_pair, NULL);
-        listdes(bucket);
+        List** bucket = vecat(map->buckets, i);
+        listfor((*bucket), _free_pair, NULL);
+        listdes(*bucket);
     }
     vecdes(map->buckets);
     free(map);
@@ -105,7 +124,19 @@ int mapput(HashMap* map, void* key, void* data) {
 
     int status = listpushb(bucket, &bytes);
     map->size++;
-    free(bytes);
 
     return status;
+}
+
+int mapget(HashMap* map, void* key, void* out) {
+    if (!map || !key || !out) return -1;
+
+    size_t index = _index(map, key);
+    List** bucket = vecat(map->buckets, index);
+
+    _MK mk = {map, key, out};
+
+    listfor(*bucket, _search, &mk);
+
+    return 0;
 }

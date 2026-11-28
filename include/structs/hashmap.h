@@ -11,6 +11,7 @@ typedef struct hashmap HashMap;
 HashMap* hashmap(size_t key_size, size_t val_size, comparator comp, hash gethash, void* ctx);
 void mapdes(HashMap* map);
 int mapput(HashMap* map, void* key, void* data);
+int mapget(HashMap* map, void* key, void* out);
 size_t mapsize(HashMap* map);
 
 
