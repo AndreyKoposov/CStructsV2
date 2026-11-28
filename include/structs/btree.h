@@ -23,11 +23,11 @@ int btreeins(BTree* t, void* data);
 int btreedel(BTree* t, void* data);
 // Объединяет два множества, результат хранится в t1
 int btreeor(BTree* t1, BTree* t2);
-// Выяисляет пересечение множеств, результат хранится в t1
+// Вычисляет пересечение множеств, результат хранится в t1
 int btreeand(BTree* t1, BTree* t2);
 // Исключающее ИЛИ для двух множеств, результат хранится в t1
 int btreexor(BTree* t1, BTree* t2);
-// Возвращает true, если t1 является подмножество t2
+// Возвращает true, если t1 является подмножеством t2
 bool btreein(BTree* t1, BTree* t2);
 // Итератор
 int btreefor(BTree* t, void (*fn)(void*, void*), void* ctx);

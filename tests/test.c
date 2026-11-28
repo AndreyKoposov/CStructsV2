@@ -4,6 +4,7 @@
 #include "test_vector.h"
 #include "test_btree.h"
 #include "test_list.h"
+#include "test_hashmap.h"
 
 
 CU_ErrorCode cleanup() {
@@ -21,6 +22,7 @@ int main(int argc, char* argv[]) {
     CU_pSuite vectorS = NULL;
     CU_pSuite btreeS = NULL;
     CU_pSuite listS = NULL;
+    CU_pSuite mapS = NULL;
 
     if (CUE_SUCCESS != CU_initialize_registry()) return CU_get_error();
 
@@ -32,6 +34,9 @@ int main(int argc, char* argv[]) {
 
     listS = CU_add_suite("List", NULL, NULL);
     if (listS == NULL) cleanup();
+
+    mapS = CU_add_suite("Hash map", NULL, NULL);
+    if (mapS == NULL) cleanup();
 
     if (!CU_add_test(vectorS, "Create", test_create)) cleanup();
     if (!CU_add_test(vectorS, "Destroy", test_destroy)) cleanup();
@@ -122,11 +127,14 @@ int main(int argc, char* argv[]) {
     if (!CU_add_test(listS, "Errors", test_list_error_paths)) cleanup();
     if (!CU_add_test(listS, "End to end", test_list_end_to_end)) cleanup();
 
+    if (!CU_add_test(mapS, "Put", test_hashmap_put)) cleanup();
+
     CU_basic_set_mode(CU_BRM_VERBOSE);
 
     if (strcmp(suite, "vector") == 0) CU_basic_run_suite(vectorS);
     if (strcmp(suite, "btree") == 0) CU_basic_run_suite(btreeS);
     if (strcmp(suite, "list") == 0) CU_basic_run_suite(listS);
+    if (strcmp(suite, "hashmap") == 0) CU_basic_run_suite(mapS);
     if (strcmp(suite, "all") == 0) CU_basic_run_tests();
 
     cleanup();

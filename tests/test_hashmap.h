@@ -1,0 +1,1 @@
+void test_hashmap_put(void);
