@@ -1,3 +1,5 @@
+#include <string.h>
+
 #include "utils/comparators.h"
 
 
@@ -30,4 +32,10 @@ int comparator_char(void* d1, void* d2, void* ctx) {
 
     if (*i1 == *i2) return 0;
     else return *i1 < *i2 ? -1 : 1;
+}
+
+int comparator_string(void* d1, void* d2, void* ctx) {
+    (void)ctx;
+
+    return strcmp(d1, d2);
 }

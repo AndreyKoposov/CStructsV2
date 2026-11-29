@@ -140,7 +140,7 @@ int vecpop(Vector* v, void* out) {
 }
 
 int vecget(Vector* v, size_t i, void* out) {
-    if (!v || !out || v->size == 0) return -1;
+    if (!v || !out || v->size == 0 || i >= v->size) return -1;
 
     memcpy(out, vecat(v, i), v->elem_size);
 
