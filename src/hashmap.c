@@ -1,5 +1,6 @@
 #include <stdlib.h>
 #include <string.h>
+#include <stdio.h>
 
 #include "structs/hashmap.h"
 #include "structs/vector.h"
@@ -50,7 +51,7 @@ void _put(void* data, void* ctx) {
     void* pair = *(void**)data;
     _Frame* frame = ctx;
 
-    if (_equals(frame->map, pair, frame->key)) {
+    if (_equals(frame->map, pair, frame->key) && !frame->found) {
         memcpy((char*)pair + frame->map->key_size, (char*)frame->value, frame->map->val_size);
         frame->found = true;
     }
@@ -60,7 +61,7 @@ void _get(void* data, void* ctx) {
     void* pair = *(void**)data;
     _Frame* frame = ctx;
 
-    if (_equals(frame->map, pair, frame->key)) {
+    if (_equals(frame->map, pair, frame->key) && !frame->found) {
         memcpy((char*)frame->value, (char*)pair + frame->map->key_size, frame->map->val_size);
         frame->found = true;
     }

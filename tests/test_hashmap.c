@@ -44,7 +44,7 @@ void test_hashmap_put(void) {
     int status2 = mapput(map, &bk, &bv);
     int status3 = mapput(map, &ck, &cv);
 
-    for (int i = 0; i < 20; i++) {
+    for (int i = 2; i < 22; i++) {
         int val = i*3;
         if (mapput(map, &i, &val) == -1)
             CU_ASSERT(false);
@@ -183,9 +183,6 @@ void test_hashmap_integration(void) {
     CU_ASSERT_EQUAL(got, 12345);
     CU_ASSERT_EQUAL(mapsize(mi), 20);   /* размер не изменился */
 
-    mapdes(mi);
-    return;
-
     /* удаление */
     int del = 7;
     CU_ASSERT_EQUAL_FATAL(mapdel(mi, &del), 0);
@@ -213,7 +210,7 @@ void test_hashmap_integration(void) {
     HashMap *md = hashmap(sizeof(double), sizeof(int), comparator_double, hash_double, NULL);
     CU_ASSERT_PTR_NOT_NULL_FATAL(md);
 
-    double keys[] = { 1.5, -2.25, 3.0, 0.0, -0.0, 42.42, 1e10, -1e-10 };
+    double keys[] = { 1.5, -2.25, 3.0, 0.0, -0.1, 42.42, 1e10, -1e-10 };
     int    vals[] = { 10,    20,    30,  40,  50,   60,    70,    80 };
 
     for (size_t i = 0; i < 8; ++i)

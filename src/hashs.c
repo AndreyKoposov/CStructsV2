@@ -6,7 +6,7 @@
 
 size_t hash_int(void* data, void* ctx) {
     (void)ctx;
-    uint64_t* key = data;
+    int* key = data;
     uint64_t x = (uint64_t)(*key);
     x ^= x >> 33;
     x *= 0xff51afd7ed558ccdULL;
