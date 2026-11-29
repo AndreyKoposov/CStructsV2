@@ -18,7 +18,7 @@ LIB  	:= libcstructs.a
 test: lib $(BUILD)/test
 	$(VFLAGS) $(BUILD)/test $(suite)
 
-$(BUILD)/test: $(BUILD)/test.o $(BUILD)/test_vector.o $(BUILD)/test_btree.o $(BUILD)/test_list.o
+$(BUILD)/test: $(BUILD)/test.o $(BUILD)/test_vector.o $(BUILD)/test_btree.o $(BUILD)/test_list.o $(BUILD)/test_hashmap.o
 	$(CC) $(TFLAGS) $^ -Lbuild -lcstructs -lcunit -o $@
 
 $(BUILD)/test.o: $(TESTS)/test.c
@@ -33,11 +33,14 @@ $(BUILD)/test_btree.o: $(TESTS)/test_btree.c
 # List
 $(BUILD)/test_list.o: $(TESTS)/test_list.c
 	$(CC) $(TFLAGS) -c $^ -o $@
+# HashMap
+$(BUILD)/test_hashmap.o: $(TESTS)/test_hashmap.c
+	$(CC) $(TFLAGS) -c $^ -o $@
 
 # === Lib ===
 lib: $(BUILD)/${LIB}
 
-$(BUILD)/${LIB}: $(BUILD)/vector.o $(BUILD)/btree.o $(BUILD)/list.o $(BUILD)/comparators.o
+$(BUILD)/${LIB}: $(BUILD)/vector.o $(BUILD)/btree.o $(BUILD)/list.o $(BUILD)/comparators.o $(BUILD)/hashs.o $(BUILD)/hashmap.o
 	$(AR) $(ARFLAGS) $@ $^
 # Vector
 $(BUILD)/vector.o: $(SRC)/vector.c
@@ -48,8 +51,14 @@ $(BUILD)/btree.o: $(SRC)/btree.c
 # List
 $(BUILD)/list.o: $(SRC)/list.c
 	$(CC) $(CFLAGS) -c $^ -o $@
+# HashMap
+$(BUILD)/hashmap.o: $(SRC)/hashmap.c
+	$(CC) $(CFLAGS) -c $^ -o $@
 # Comparators
 $(BUILD)/comparators.o: $(SRC)/comparators.c
+	$(CC) $(CFLAGS) -c $^ -o $@
+# Hashs
+$(BUILD)/hashs.o: $(SRC)/hashs.c
 	$(CC) $(CFLAGS) -c $^ -o $@
 
 # === Example ===
