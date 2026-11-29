@@ -17,7 +17,7 @@
 | Структура | Заголовок | Назначение |
 |---|---|---|
 | `Vector` | `structs/vector.h` | Динамический массив с резервированием вместимости |
-| `List` | `structs/list.h` | Двусвязный список с доступом по индексу |
+| `List` | `structs/list.h` | Односвязный список с доступом по индексу |
 | `HashMap` | `structs/hashmap.h` | Хеш-таблица «ключ → значение» |
 | `BTree` | `structs/btree.h` | B-дерево (упорядоченное множество) |
 
@@ -33,7 +33,7 @@
 ## Требования
 
 - Компилятор C11 или новее (`gcc`, `clang`);
-- `make` (или CMake — см. ниже);
+- `make`;
 - Для отладки: `gdb`, `valgrind`;
 - Опционально: VS Code с расширением **C/C++** (ms-vscode.cpptools).
 
@@ -81,8 +81,8 @@ rm -f *.o
 ### Вариант 1: статическая библиотека (рекомендуется)
 
 ```bash
-# 1. Установка
-make install
+# 1. Установка (по умолчанию устанавливается в ~/.local. Для изменения директории установки используйте переменную PREFIX)
+make install PREFIX=/your/installation/path
 
 # 2. В своём проекте
 gcc vector_test.c
@@ -119,9 +119,7 @@ gcc -std=c11 -g -O2 -I/path/to/CStructsV2 \
 
 ### 1. Установите расширения
 
-- **C/C++** (`ms-vscode.cpptools`) — IntelliSense, отладка;
-- **CodeLLDB** (опционально, для LLDB вместо GDB);
-- **CMake Tools** — если используете CMake.
+**C/C++** (`ms-vscode.cpptools`) — IntelliSense, отладка;
 
 ### 2. `c_cpp_properties.json`
 
