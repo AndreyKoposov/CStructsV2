@@ -11,8 +11,13 @@ BUILD   := build
 EXAMPLE := examples
 LIB  	:= libcstructs.a
 
+PREFIX  ?= $$HOME/.local
+INCDIR  := $(PREFIX)/include
+LIBDIR  := $(PREFIX)/lib
+LIBNAME := cstructsv2
 
-.PHONY: lib test clean example
+
+.PHONY: lib test clean example install uninstall
 
 # === Tests ===
 test: lib $(BUILD)/test
@@ -70,6 +75,19 @@ $(BUILD)/vector_example: ${BUILD}/example_vector.o
 
 ${BUILD}/example_vector.o: ${EXAMPLE}/vector.c
 	$(CC) ${CFLAGS} -c $^ -o $@
+
+# === Installation ===
+install: lib
+	install -d ${INCDIR}/${LIBNAME}/structs
+	install -d ${INCDIR}/${LIBNAME}/utils
+	install -m 644 include/structs/*.h ${INCDIR}/${LIBNAME}/structs/
+	install -m 644 include/utils/*.h ${INCDIR}/${LIBNAME}/utils/
+	install -d $(LIBDIR)/${LIBNAME}
+	install -m 644 ${BUILD}/${LIB} $(LIBDIR)/${LIBNAME}
+
+uninstall:
+	rm -rf $(INCDIR)/${LIBNAME}
+	rm -f  $(LIBDIR)/${LIB}
 
 # === Clean up ===
 clean:
