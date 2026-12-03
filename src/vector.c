@@ -180,7 +180,7 @@ int vecerase(Vector* v, size_t i) {
     if (!v) return -1;
     if (i >= v->size) return -1;
 
-    memmove(_vec_elem_ptr(v, i), _vec_elem_ptr(v, i+1), (v->size - i) * v->elem_size);
+    memmove(_vec_elem_ptr(v, i), _vec_elem_ptr(v, i+1), (v->size - i - 1) * v->elem_size);
     v->size--;
 
     return 0;
