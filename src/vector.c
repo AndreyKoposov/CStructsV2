@@ -192,7 +192,7 @@ int veceraser(Vector* v, size_t first, size_t last) {
 
     if (last < v->size)
         memmove(_vec_elem_ptr(v, first), _vec_elem_ptr(v, last), (last - first + 1) * v->elem_size);
-    v->size -= last - first;
+    v->size -= last - first + 1;
 
     return 0;
 }
