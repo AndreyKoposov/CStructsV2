@@ -191,8 +191,8 @@ int veceraser(Vector* v, size_t first, size_t last) {
     if (first >= v->size || first >= last || last > v->size) return -1;
 
     if (last < v->size)
-        memmove(_vec_elem_ptr(v, first), _vec_elem_ptr(v, last), (last - first + 1) * v->elem_size);
-    v->size -= last - first + 1;
+        memmove(_vec_elem_ptr(v, first), _vec_elem_ptr(v, last), (v->size - first) * v->elem_size);
+    v->size -= last - first;
 
     return 0;
 }
